@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier et Atelier - Maquette V3</title>
+<meta name="description" content="Maquette interactive : cahier de classe, plan de cours et atelier de veille pour un enseignant qui écrit. Données fictives.">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2433;--mute:#6b7280;--navy:#1f3a6e;--navy-s:#e6ecf8;--gold:#b8860b;--gold-s:#f6ecd0;--line:#e4dccb;--ok:#2f7d4f;--ok-s:#e2f1e8;--warn:#a9640c;--warn-s:#fbeed8;--bad:#a63a3a;--bad-s:#f6e1e1;--r:12px;--shadow:0 1px 2px rgba(31,58,110,.08),0 4px 14px rgba(31,58,110,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#14171f;--card:#1c212c;--ink:#e9e6df;--mute:#9aa3b2;--navy:#8fb0ee;--navy-s:#232d45;--gold:#e0b23a;--gold-s:#3a3220;--line:#2b3242;--ok:#6cc08d;--ok-s:#1f3328;--warn:#e0a24f;--warn-s:#3a2d1b;--bad:#e08a8a;--bad-s:#3a2323;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:700;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-croix" viewBox="0 0 24 24"><path d="M12 3v18M6 9h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-tour" viewBox="0 0 24 24"><path d="M5 21V8h3v3h3V8h2v3h3V8h3v13zM10 21v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-livre" viewBox="0 0 24 24"><path d="M5 5h11a3 3 0 0 1 3 3v11H8a3 3 0 0 1-3-3zM8 19V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-plume" viewBox="0 0 24 24"><path d="M20 4C11 4 6 9 6 16l-2 4M6 16h6c4 0 7-4 8-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-flamme" viewBox="0 0 24 24"><path d="M12 3c2 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+<symbol id="i-lys" viewBox="0 0 24 24"><path d="M12 3c-2 3-2 6 0 9 2-3 2-6 0-9zM7 8c-3 1-3 5 0 6l5-2M17 8c3 1 3 5 0 6l-5-2M8 18h8M12 12v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-carte" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-frise" viewBox="0 0 24 24"><path d="M3 12h18M6 12V8M12 12V6M18 12v-4M9 12v4M15 12v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-pyramide" viewBox="0 0 24 24"><path d="M2 20L12 4l10 16zM12 4v16M7 12h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-vague" viewBox="0 0 24 24"><path d="M2 8c3-3 6 3 10 0s7 3 10 0M2 14c3-3 6 3 10 0s7 3 10 0M2 20c3-3 6 3 10 0s7 3 10 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+@media (prefers-color-scheme:dark){.top{background:#18233d}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px;color:#f2cf6b}
+.brand b{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:19px;letter-spacing:.2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:7px 15px;font-weight:600}
+.tab[aria-selected="true"]{background:#f2cf6b;color:#1d2433;border-color:#f2cf6b}
+.tools{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.tl2{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:9px;padding:6px 12px;font-weight:600}
+.tl2.gold{background:#f2cf6b;color:#1d2433;border-color:#f2cf6b}
+.banner{background:var(--gold-s);color:var(--ink);border-bottom:1px solid var(--line);padding:6px 18px;font-size:13px;text-align:center}
+main{max-width:1280px;margin:0 auto;padding:16px 16px 40px}
+footer{max-width:1280px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:14px 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:13px}
+button.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){button.chip[aria-pressed="true"],.tl2.gold{color:#10161f}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.ok{background:var(--ok-s);color:var(--ok)}.warn{background:var(--warn-s);color:var(--warn)}.bad{background:var(--bad-s);color:var(--bad)}.info{background:var(--navy-s);color:var(--navy)}.gold{background:var(--gold-s);color:var(--gold)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 13px;font-weight:600}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btn.pri{color:#10161f}}
+.btn:hover{filter:brightness(.97)}
+input[type=text],input[type=search],input[type=date],select,textarea,input[type=number]{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+textarea{width:100%;min-height:76px;resize:vertical}
+.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;flex:none}
+.av svg{width:19px;height:19px}
+.av.lg{width:56px;height:56px}.av.lg svg{width:30px;height:30px}
+.sub{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
+.sub button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;font-weight:600;color:var(--mute);white-space:nowrap}
+.sub button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.who{display:flex;align-items:center;gap:10px}
+.lnk{background:none;border:0;padding:0;text-align:left}
+.lnk:hover b{text-decoration:underline}
+.avg{font-weight:700;min-width:46px;text-align:center}
+.tw{overflow:auto;max-height:68vh}
+.tw table{min-width:760px}
+.tw th:first-child,.tw td:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.tw thead th{position:sticky;top:0;background:var(--card);z-index:2}
+.tw thead th:first-child{z-index:3}
+.nc{width:72px;text-align:center;padding:5px 3px}
+.mt{display:inline-block;width:54px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;vertical-align:middle}
+.mt i{display:block;height:100%;background:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{padding:10px 14px}.kpi b{display:block;font-size:24px;font-family:Georgia,serif;color:var(--navy)}
+.hist{display:flex;gap:6px;align-items:flex-end;height:78px}
+.obs{border-left:4px solid var(--line);padding:6px 10px;margin:6px 0;background:var(--card);border-radius:0 8px 8px 0}
+.obs.p{border-color:var(--ok)}.obs.n{border-color:var(--bad)}.obs.i{border-color:var(--navy)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--gold)}
+.st{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:13px;min-width:84px}
+.st.ok{background:var(--ok-s);color:var(--ok);border-color:transparent}.st.late{background:var(--warn-s);color:var(--warn);border-color:transparent}.st.miss{background:var(--bad-s);color:var(--bad);border-color:transparent}
+.txt{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:42px}
+.say{font-family:Georgia,serif;font-style:italic;border-left:4px solid var(--gold);background:var(--gold-s);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+.alert{border:1px solid var(--warn);background:var(--warn-s);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.alert.good{border-color:var(--ok);background:var(--ok-s)}
+.fb{margin-top:18px;border-top:3px double var(--gold)}
+.slot{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.slot.lost .nm{text-decoration:line-through;color:var(--mute)}
+.slot.brk{color:var(--mute);font-style:italic}
+.chap{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px}
+.dot.f{background:var(--ok);border-color:var(--ok);color:#fff}.dot.c{border-color:var(--gold);background:var(--gold-s)}
+.thumb{height:100px;border-radius:10px 10px 0 0;display:grid;place-items:center;color:#fff}
+.thumb svg{width:42px;height:42px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.libc{overflow:hidden;padding:0;text-align:left;display:block;width:100%}
+.libc .in{padding:10px 12px}
+.item{padding:10px 12px;margin-bottom:8px}
+.tree,.tree ul{list-style:none;margin:0;padding-left:18px}
+.tree li{padding:2px 0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(86px,1fr));gap:8px;overflow-x:auto}
+.day{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px;text-align:center}
+.day button{width:100%;margin-top:6px}
+.ans{border:1px solid var(--navy);background:var(--navy-s);border-radius:10px;padding:10px 12px;margin-top:10px}
+#drawer,#modal{position:fixed;inset:0;z-index:40;display:none}
+#drawer.open,#modal.open{display:block}
+.shade{position:absolute;inset:0;background:rgba(10,14,24,.45)}
+#panel{position:absolute;right:0;top:0;bottom:0;width:min(500px,100%);background:var(--bg);overflow:auto;padding:16px;border-left:1px solid var(--line)}
+#mbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94%);max-height:90vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;display:none;max-width:90vw;text-align:center}
+details.card>summary{padding:12px 16px;font-weight:700;cursor:pointer}
+details.card>div{padding:0 16px 14px}
+ul.clean{margin:6px 0;padding-left:20px}
+ul.clean li{margin:3px 0}
+@media (max-width:640px){.top{position:static;padding:8px 10px}.tools{margin-left:0}.slot{grid-template-columns:78px 1fr}.slot .act{grid-column:1/-1}}
+</style>
+
+<header class="top">
+  <div class="brand"><svg><use href="#i-livre"/></svg><b>Cahier &amp; Atelier</b><span class="small" style="opacity:.75">Maquette V3</span></div>
+  <div class="tabs" role="tablist" aria-label="Rubriques">
+    <button class="tab" role="tab" id="t-aujourdhui" data-act="tab" data-v="aujourdhui" aria-selected="true">Aujourd'hui</button>
+    <button class="tab" role="tab" id="t-cahier" data-act="tab" data-v="cahier" aria-selected="false">Cahier de classe</button>
+    <button class="tab" role="tab" id="t-cours" data-act="tab" data-v="cours" aria-selected="false">Cours</button>
+    <button class="tab" role="tab" id="t-atelier" data-act="tab" data-v="atelier" aria-selected="false">Atelier</button>
+  </div>
+  <div class="tools">
+    <button class="tl2" data-act="bk-open">Sauvegarde</button>
+    <button class="tl2 gold" data-act="rem-open">Mes remarques (<span id="remN">0</span>)</button>
+  </div>
+</header>
+<div class="banner">Maquette V3 : noms, notes, dates et articles sont fictifs. Les remarques sont gardées sur cet ordinateur et ne partent nulle part sans vous.</div>
+
+<main>
+  <section id="aujourdhui"></section>
+  <section id="cahier" hidden></section>
+  <section id="cours" hidden></section>
+  <section id="atelier" hidden></section>
+</main>
+<footer>Maquette V3 - Arx Systema - données fictives.</footer>
+
+<div id="drawer"><div class="shade" data-act="close"></div><div id="panel" role="dialog" aria-modal="true"></div></div>
+<div id="modal"><div class="shade" data-act="mclose"></div><div id="mbox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var TODAY="2026-12-11";
+var WD=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+function fr(d){var p=d.split("-");return p[2]+"/"+p[1]}
+function ymd(d){var m=d.getMonth()+1,j=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(j<10?"0":"")+j}
+function dlab(iso){var d=new Date(iso+"T12:00:00");return WD[d.getDay()]+" "+fr(iso)}
+function inBreak(iso){return iso>="2026-12-19"&&iso<="2027-01-03"}
+function f1(x){return x===null||x===undefined?"-":(Math.round(x*10)/10).toFixed(1).replace(".",",")}
+function tone(x){return x===null?"info":x>=14?"ok":x>=10?"info":x>=8?"warn":"bad"}
+var ICONS=["croix","tour","livre","etoile","bouclier","plume","flamme","lys"];
+
+/* ---------- Remarques (conservées dans ce navigateur) ---------- */
+var REM={items:[],prio:"",prioTxt:"",nope:""};
+function loadRem(){try{var t=localStorage.getItem("cav3-remarques");if(t){var o=JSON.parse(t);if(o&&o.items)REM=o}}catch(e){}}
+function saveRem(){try{localStorage.setItem("cav3-remarques",JSON.stringify(REM))}catch(e){}}
+loadRem();
+
+/* ---------- Données fictives ---------- */
+function slotDates(from,to,days){var out=[],d=new Date(from+"T12:00:00"),e=new Date(to+"T12:00:00");for(;d<=e;d.setDate(d.getDate()+1)){if(days.indexOf(d.getDay())>-1)out.push(ymd(d))}return out}
+var RAW={
+ A:{nom:"Licence 1",eff:15,theme:"Exemple : l'Égypte ancienne",slots:[2,5],partiel:"2027-01-15",
+  noms:["Aliénor Marchand","Bénédicte de Villiers","Clovis Lemaître","Gabriel Hauteville","Anne-Sophie Dubreuil","Étienne Chastenet","Madeleine Fournel","Pierre-Marie Vauquelin","Gonzague Delmas","Blandine Cavelier","Louis-Marie Taillefer","Philomène Sauvage","Jeanne Lacombe","Raphaël Chevallier","Marthe Delorme"],
+  evals:[["e1","Copie","Le Nil et la naissance de l'État","2026-10-16"],["e2","Exposé","Un pharaon au choix","2026-11-06"],["e3","Oral","Lecture d'un document","2026-11-20"],["e4","Dissertation","Le pouvoir du pharaon","2026-12-04"],["e5","Partiel","Partiel du semestre","2027-01-15"]],
+  dev:[["d1","Fiche sur Ramsès II","2026-11-27"],["d2","Plan de dissertation","2026-12-01"],["d3","Lecture du texte du chapitre 4","2026-12-08"],["d4","Chronologie à compléter","2026-12-15"]],
+  chap:[["Le Nil et la naissance de l'État",2,2],["L'Ancien Empire",3,3],["Le Moyen Empire",2,2],["Le Nouvel Empire",4,3],["La religion et la mort",3,0],["Le déclin et l'héritage",2,0]]},
+ B:{nom:"Licence 2",eff:10,theme:"Exemple : histoire économique du XXe siècle",slots:[1,4],partiel:"2027-01-19",
+  noms:["Thaddée Lorin","Apolline Grandval","Augustin Perrault","Bernadette Ollivier","Xavier de Saint-Aubin","Cécile Durieux","Aymeric Beaulieu","Solène Rivière","Hugues Castellane","Marguerite Boyer"],
+  evals:[["e1","Copie","La crise de 1929","2026-10-09"],["e2","Oral","Un choc pétrolier","2026-11-13"],["e3","Dissertation","Reconstruction et croissance","2026-11-27"],["e4","Exposé","Une institution européenne","2026-12-04"],["e5","Partiel","Partiel du semestre","2027-01-19"]],
+  dev:[["d1","Fiche sur un économiste","2026-11-24"],["d2","Plan de dissertation","2026-11-30"],["d3","Graphique à commenter","2026-12-07"],["d4","Lecture : un article de presse","2026-12-14"]],
+  chap:[["La crise de 1929",2,2],["La reconstruction d'après-guerre",3,3],["Les Trente Glorieuses",3,2],["Les chocs pétroliers",2,0],["La construction européenne",2,0]]}
+};
+var OBS=[["p","Participation spontanée et juste en cours"],["p","Progrès nets en chronologie"],["p","A aidé un camarade en difficulté"],["n","Bavardages répétés, rappel à l'ordre"],["n","Leçon non apprise"],["n","Difficulté à situer sur la carte"],["i","Famille à voir en journée portes ouvertes"],["i","Sujet d'exposé choisi avec soin"],["p","Cahier remarquablement tenu"],["n","Oubli de matériel"],["n","A contesté sa note : à reprendre calmement, copie en main"]];
+var DB={},LOST={A:{},B:{}},EXTRA={A:[],B:[]};
+Object.keys(RAW).forEach(function(k,ci){
+ var c=RAW[k],r=rng(300+ci*29);
+ var evs=c.evals.map(function(e){return{id:e[0],type:e[1],titre:e[2],date:e[3]}});
+ var dev=c.dev.map(function(d){return{id:d[0],t:d[1],d:d[2]}});
+ var seances=slotDates("2026-11-09","2026-12-10",c.slots);
+ var stu=c.noms.map(function(n,i){
+  var ab=8+r()*9,notes={},sess={},dv={};
+  evs.forEach(function(e){if(e.date>TODAY){notes[e.id]=null;return}
+   if(r()<.04){notes[e.id]="abs";return}
+   notes[e.id]=Math.round(Math.max(2,Math.min(20,ab+(r()-.5)*5))*2)/2});
+  seances.forEach(function(d){var q=r();sess[d]=q<.06?"a":q<.3?0:q<.8?1:2;if(ab>14&&q>.5)sess[d]=2});
+  dev.forEach(function(d){if(d.d>TODAY){dv[d.id]="-";return}var q=r();dv[d.id]=q<.78?"ok":q<.9?"late":"miss"});
+  var o=[],nb=1+Math.floor(r()*3);
+  for(var j=0;j<nb;j++){var q2=OBS[Math.floor(r()*OBS.length)];o.push({t:q2[0],txt:q2[1],d:"2026-"+(10+Math.floor(r()*3))+"-"+String(1+Math.floor(r()*27)).padStart(2,"0")})}
+  o.sort(function(a,b){return a.d<b.d?1:-1});
+  return{id:k+i,nom:n,ico:ICONS[(i*3+ci)%8],hue:(i*47+ci*90)%360,notes:notes,sess:sess,dev:dv,obs:o,app:"",vr:0,eff:r()<.6};
+ });
+ DB[k]={id:k,nom:c.nom,eff:c.eff,theme:c.theme,slots:c.slots,partiel:c.partiel,evals:evs,dev:dev,stu:stu,chap:c.chap.map(function(h){return{t:h[0],n:h[1],fait:h[2]}})};
+});
+
+/* ---------- Calculs ---------- */
+function numNotes(s,c){var a=[];c.evals.forEach(function(e){var v=s.notes[e.id];if(typeof v==="number")a.push(v)});return a}
+function avg(s,c){var a=numNotes(s,c);return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+function clsAvg(c,e){var a=[];c.stu.forEach(function(s){var v=s.notes[e.id];if(typeof v==="number")a.push(v)});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+function part(s){var a=[];Object.keys(s.sess).forEach(function(d){if(typeof s.sess[d]==="number")a.push(s.sess[d])});return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+function retards(s,c){var n=0;c.dev.forEach(function(d){var v=s.dev[d.id];if(v==="late"||v==="miss")n++});return n}
+function drop(s,c){var a=numNotes(s,c);if(a.length<3)return 0;var last=a[a.length-1],m=a.slice(0,-1).reduce(function(x,y){return x+y},0)/(a.length-1);return m-last}
+function av(s,big){return'<span class="av'+(big?" lg":"")+'" style="background:hsl('+s.hue+' 38% 40%)"><svg><use href="#i-'+s.ico+'"/></svg></span>'}
+function meter(p){return'<span class="mt" title="Participation moyenne : '+f1(p)+' sur 2"><i style="width:'+(p===null?0:Math.round(p/2*100))+'%"></i></span>'}
+
+/* ---------- État ---------- */
+var S={low:false,askQ:"",tab:"aujourdhui",cls:"A",sub:"tableau",q:"",sort:"nom",date:TODAY,tone:"aimable",cs:"plan",ilf:"Tout",at:"veille",src:"Toutes",th:"Toutes",sq:"",ask:"",fbR:{},fbT:{},drawer:""};
+function cl(){return DB[S.cls]}
+function toast(m){var t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2800)}
+function copy(text,msg){
+ function ok(){toast(msg||"Copié.")}
+ function fb(){var t=document.createElement("textarea");t.value=text;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast("Copie impossible ici : sélectionne le texte à la main.")}t.remove()}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb()}catch(e){fb()}
+}
+function dl(name,text,mime){try{var b=new Blob(["﻿"+text],{type:mime||"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600);return true}catch(e){return false}}
+
+/* ---------- Barre d'avis par écran ---------- */
+var SCR={"aujourdhui":"Aujourd'hui","cahier/tableau":"Cahier - Tableau des notes","cahier/seance":"Cahier - Séance du jour","cahier/devoirs":"Cahier - Devoirs et retards","cahier/appr":"Cahier - Appréciations","cahier/conseil":"Cahier - Conseil de classe","cours/plan":"Cours - Plan à un mois","cours/illus":"Cours - Illustrations et dossier","atelier/veille":"Atelier - Veille du jour","atelier/semaine":"Atelier - Semaine des 2 pages","sauvegarde":"Sauvegarde"};
+var REA=["Juste","À ajuster","Il manque quelque chose","Inutile"];
+function fb(scr){
+ var R=S.fbR[scr]||"",T=S.fbT[scr]||"",n=REM.items.filter(function(x){return x.scr===scr&&!x.key}).length;
+ return'<div class="card pad fb" data-scr="'+scr+'"><div class="row"><b class="serif">Ton avis sur cet écran</b><span class="sp"></span><span class="small mute" data-fbn>'+n+' remarque(s) notée(s)</span></div><div class="row" style="margin:8px 0">'+REA.map(function(x){return'<button class="chip" data-act="fb-r" data-v="'+x+'" aria-pressed="'+(R===x)+'">'+x+'</button>'}).join("")+'</div><textarea data-fbt placeholder="Ce qui te plaît, ce qui te gêne, ce qui manque... une phrase suffit.">'+esc(T)+'</textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="fb-add">Noter ma remarque</button><span class="small mute">Rien ne part sans toi.</span></div></div>'
+}
+function addRem(scr,rea,txt,key){
+ var now=new Date().toISOString(),it=null;
+ if(key)REM.items.forEach(function(x){if(x.key===key)it=x});
+ if(it){it.rea=rea;it.txt=txt;it.t=now}else REM.items.push({id:Date.now()+Math.floor(Math.random()*1000),key:key||"",scr:scr,rea:rea,txt:txt,t:now});
+ saveRem();updateRemUI();
+}
+function updateRemUI(){
+ $("#remN").textContent=REM.items.length;
+ $$(".fb").forEach(function(b){var s=b.dataset.scr,n=REM.items.filter(function(x){return x.scr===s&&!x.key}).length;var e=$("[data-fbn]",b);if(e)e.textContent=n+" remarque(s) notée(s)"});
+ if(S.drawer==="rem")renderRem();
+}
+var PRIO={tab:"Saisie des notes et tableau prêt à coller",ret:"Devoirs en retard, d'un coup d'oeil",app:"Appréciations en un clic",plan:"Plan de cours à un mois, avec reports",veille:"Veille de l'actualité",sem:"Semaine des 2 pages",aut:"Autre chose (je précise)"};
+function remText(){
+ var L=["# Remarques - Cahier et Atelier, maquette V3","Date : "+new Date().toLocaleDateString("fr-FR"),""];
+ if(REM.prio){L.push("## Priorité de la première semaine");L.push("- "+PRIO[REM.prio]+(REM.prioTxt?" : "+REM.prioTxt:""));L.push("")}
+ if(REM.nope){L.push("## Ce que je ne veux surtout pas");L.push("- "+REM.nope);L.push("")}
+ Object.keys(SCR).forEach(function(k){var it=REM.items.filter(function(x){return x.scr===k});if(!it.length)return;L.push("## "+SCR[k]);it.forEach(function(x){L.push("- ["+x.rea+"] "+x.txt)});L.push("")});
+ if(L.length<=3)L.push("(aucune remarque notée pour l'instant)");
+ return L.join("\n");
+}
+function renderRem(){
+ var groups=Object.keys(SCR).map(function(k){var it=REM.items.filter(function(x){return x.scr===k});if(!it.length)return"";return'<h3 style="font-size:15px;margin:12px 0 4px">'+esc(SCR[k])+'</h3>'+it.map(function(x){return'<div class="obs i"><span class="pill info">'+esc(x.rea)+'</span> '+esc(x.txt)+' <button class="chip" data-act="rem-del" data-v="'+x.id+'" aria-label="Supprimer cette remarque">Retirer</button></div>'}).join("")}).join("")||'<p class="mute">Aucune remarque pour l\'instant. Chaque écran a, en bas, une zone « Ton avis » ; la page « Aujourd\'hui » aussi.</p>';
+ var pr=Object.keys(PRIO).map(function(k){return'<label style="display:block;margin:4px 0"><input type="radio" name="prio" value="'+k+'"'+(REM.prio===k?" checked":"")+'> '+esc(PRIO[k])+'</label>'}).join("");
+ var txt=remText(),body="Bonjour,\n\nVoici mes remarques sur la maquette V3.\n\n"+txt;
+ if(body.length>1500)body=body.slice(0,1450)+"\n[...] (texte complet en pièce jointe ou à coller)";
+ var mail="mailto:louis.rouanet@arx-systema.fr?subject="+encodeURIComponent("Remarques sur la maquette V3 - Cahier et Atelier")+"&body="+encodeURIComponent(body);
+ $("#panel").innerHTML='<div class="row"><button class="btn" data-act="close">Fermer</button><span class="sp"></span></div><h2 style="font-size:22px;margin:12px 0 4px">Mes remarques</h2><p class="small mute">Elles sont gardées sur cet ordinateur. Tu peux les copier, les enregistrer dans un fichier ou préparer un courriel : rien ne part sans que tu l\'envoies.</p>'+
+ '<div class="card pad" style="margin:12px 0"><b class="serif">Si l\'outil ne devait bien faire qu\'une seule chose dès la première semaine, laquelle ?</b><div style="margin-top:6px">'+pr+'</div><input type="text" id="prioTxt" placeholder="Précision (facultatif)" value="'+esc(REM.prioTxt)+'" style="width:100%;margin-top:6px"></div>'+
+ '<div class="card pad" style="margin-bottom:12px"><b class="serif">Ce que je ne veux surtout pas</b><textarea id="nope" placeholder="Une habitude à ne pas casser, un réflexe à respecter...">'+esc(REM.nope)+'</textarea></div>'+
+ '<div class="card pad">'+groups+'</div>'+
+ '<div class="row" style="margin-top:14px"><button class="btn pri" data-act="rem-copy">Copier le tout</button><button class="btn" data-act="rem-dl">Enregistrer un fichier</button><a class="btn" href="'+mail+'" style="text-decoration:none">Préparer un courriel</a></div><p class="small mute" style="margin-top:8px">Courriel : louis.rouanet@arx-systema.fr. Si ton logiciel de messagerie ne s\'ouvre pas, copie le texte et colle-le dans un message.</p>'+
+ '<div style="margin-top:10px"><button class="btn" data-act="rem-clear" id="clr">Effacer toutes mes remarques</button></div>';
+ S.drawer="rem";$("#drawer").classList.add("open");
+}
+
+/* ---------- Aujourd'hui ---------- */
+function addDays(iso,n){var d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return ymd(d)}
+function diffDays(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+function nextSat(iso){var d=new Date(iso+"T12:00:00");for(var i=0;i<8;i++){if(d.getDay()===6&&ymd(d)>iso)return ymd(d);d.setDate(d.getDate()+1)}return iso}
+function renderAujourdhui(){
+ var d=new Date(TODAY+"T12:00:00"),wd=d.getDay();
+ var lab=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});lab=lab.charAt(0).toUpperCase()+lab.slice(1);
+ var ks=Object.keys(DB);
+ var seances=ks.filter(function(k){return DB[k].slots.indexOf(wd)>-1});
+ var totRet=0,whoRet=0,items=[];
+ ks.forEach(function(k){var c=DB[k],P=planOf(c);
+  c.stu.forEach(function(s){var n=retards(s,c);totRet+=n;if(n)whoRet++;if(n>=2)items.push('<li><button class="lnk" data-act="stug" data-v="'+k+':'+s.id+'"><b>'+esc(s.nom)+'</b></button> <span class="mute">('+c.nom+')</span> : '+n+' devoirs en retard ou manquants</li>')});
+  if(P.short>0)items.push('<li><button class="lnk" data-act="go" data-v="cours:plan:'+k+'"><b>'+c.nom+'</b></button> : il manque '+P.short+' séance'+(P.short>1?"s":"")+' avant le partiel du '+fr(c.partiel)+'</li>');
+ });
+ var nx=ks.map(function(k){return{k:k,d:DB[k].partiel}}).sort(function(a,b){return a.d<b.d?-1:1})[0];
+ var st=nextSat(TODAY),dl=addDays(st,8),left=diffDays(TODAY,dl);
+ var neu=VEI.filter(function(x){return x.a<=24}).length;
+ var sc=seances.length?seances.map(function(k){return'<button class="btn pri" data-act="go" data-v="cahier:seance:'+k+'">Saisir la séance - '+DB[k].nom+'</button>'}).join(" "):'<span class="mute">Pas de cours aujourd\'hui.</span>';
+ $("#aujourdhui").innerHTML='<div class="card pad" style="margin-bottom:14px"><h1 style="font-size:26px">'+lab+'</h1><p class="mute" style="margin:4px 0 0">Tes deux classes, tes cours et ta semaine d\'article, d\'un seul regard.</p></div>'+
+ '<div class="kpis" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))"><div class="card pad"><span class="small mute">Séance du jour</span><div style="margin:8px 0">'+sc+'</div></div>'+
+ '<div class="card pad"><span class="small mute">Devoirs en retard</span><b class="serif" style="display:block;font-size:26px;color:var(--navy)">'+totRet+'</b><span class="small">chez '+whoRet+' élèves, sur les deux classes</span> <div style="margin-top:8px"><button class="chip" data-act="go" data-v="cahier:devoirs">Voir les retards</button></div></div>'+
+ '<div class="card pad"><span class="small mute">Prochain partiel</span><b class="serif" style="display:block;font-size:26px;color:var(--navy)">'+fr(nx.d)+'</b><span class="small">'+DB[nx.k].nom+', dans '+diffDays(TODAY,nx.d)+' jours</span> <div style="margin-top:8px"><button class="chip" data-act="go" data-v="cours:plan:'+nx.k+'">Voir le plan</button></div></div>'+
+ '<div class="card pad"><span class="small mute">Les deux pages</span><b class="serif" style="display:block;font-size:26px;color:var(--navy)">'+left+' jours</b><span class="small">départ samedi '+fr(st)+', bouclage dimanche '+fr(dl)+'</span> <div style="margin-top:8px"><button class="chip" data-act="go" data-v="atelier:semaine">Ma semaine</button> <button class="chip" data-act="go" data-v="atelier:veille">Veille : '+neu+' nouveaux</button></div></div></div>'+
+ '<div class="card pad"><h2 style="font-size:20px;margin-bottom:6px">À traiter</h2>'+(items.length?'<ul class="clean">'+items.join("")+'</ul>':'<p class="mute">Rien d\'urgent.</p>')+'</div>'+fb("aujourdhui");
+}
+
+/* ---------- Cahier de classe ---------- */
+function clsChips(){return'<div class="row" style="margin-bottom:10px">'+Object.keys(DB).map(function(k){var d=DB[k];return'<button class="chip" data-act="cls" data-v="'+k+'" aria-pressed="'+(k===S.cls)+'"><b>'+d.nom+'</b> - '+d.eff+' élèves</button>'}).join("")+'<span class="small mute">'+esc(cl().theme)+' (libellé d\'exemple)</span></div>'}
+function renderCahier(){
+ var c=cl();
+ var subs=[["tableau","Tableau"],["seance","Séance du jour"],["devoirs","Devoirs et retards"],["appr","Appréciations"],["conseil","Conseil de classe"]];
+ var nav='<div class="sub" role="tablist">'+subs.map(function(x){return'<button role="tab" data-act="sub" data-v="'+x[0]+'" aria-selected="'+(S.sub===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+ var body=S.sub==="tableau"?vTableau(c):S.sub==="seance"?vSeance(c):S.sub==="devoirs"?vDevoirs(c):S.sub==="appr"?vAppr(c):vConseil(c);
+ $("#cahier").innerHTML='<h1 style="font-size:24px;margin-bottom:8px">Cahier de classe</h1>'+clsChips()+nav+body+fb("cahier/"+S.sub);
+ if(S.sub==="tableau")refreshTableau();
+}
+function retHtml(s,c){var n=retards(s,c);return n?'<span class="pill '+(n>=3?"bad":"warn")+'">'+n+'</span>':'<span class="mute">0</span>'}
+function vTableau(c){
+ var list=c.stu.filter(function(s){return s.nom.toLowerCase().indexOf(S.q.toLowerCase())>-1});
+ if(S.low){var rk=c.stu.slice().sort(function(a,b){return (avg(a,c)||0)-(avg(b,c)||0)}).slice(0,Math.ceil(c.stu.length/3)).map(function(x){return x.id});list=list.filter(function(s){return rk.indexOf(s.id)>-1})}
+ list.sort(function(a,b){return S.sort==="moy"?(avg(b,c)||0)-(avg(a,c)||0):a.nom.localeCompare(b.nom,"fr")});
+ var head=c.evals.map(function(e){return'<th title="'+esc(e.titre)+'">'+e.type+'<br><span style="text-transform:none;letter-spacing:0">'+fr(e.date)+'</span></th>'}).join("");
+ var rows=list.map(function(s){
+  var cells=c.evals.map(function(e){var v=s.notes[e.id];return'<td><input class="nc" type="number" min="0" max="20" step="0.5" data-sid="'+s.id+'" data-eid="'+e.id+'" value="'+(typeof v==="number"?v:"")+'" placeholder="'+(v==="abs"?"abs.":"-")+'" aria-label="'+esc(e.type+" - "+s.nom)+'"></td>'}).join("");
+  return'<tr><td><button class="lnk" data-act="stu" data-v="'+s.id+'"><span class="who">'+av(s)+'<b>'+esc(s.nom)+'</b></span></button></td>'+cells+'<td><span class="pill avg" id="avg-'+s.id+'"></span></td><td>'+meter(part(s))+'</td><td id="ret-'+s.id+'">'+retHtml(s,c)+'</td></tr>'}).join("");
+ var foot=c.evals.map(function(e){return'<td class="small" id="cm-'+e.id+'"></td>'}).join("");
+ return'<div class="row" style="margin-bottom:10px"><input type="search" id="q" placeholder="Chercher un élève" value="'+esc(S.q)+'" aria-label="Chercher un élève"><button class="chip" data-act="sort" data-v="nom" aria-pressed="'+(S.sort==="nom")+'">Ordre alphabétique</button><button class="chip" data-act="sort" data-v="moy" aria-pressed="'+(S.sort==="moy")+'">Par moyenne</button><button class="chip" data-act="low" aria-pressed="'+S.low+'" title="Le tiers le plus faible de la classe">Les moins bons</button><span class="sp"></span><button class="btn pri" data-act="copytab">Copier pour Excel</button><button class="btn" data-act="csv">Enregistrer en .csv</button></div>'+
+ '<div class="card tw"><table><thead><tr><th>Élève</th>'+head+'<th>Moyenne</th><th>Particip.</th><th>Retards</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td class="small"><b>Moyenne de la classe</b></td>'+foot+'<td class="small" id="cavg"></td><td></td><td></td></tr></tfoot></table></div><p class="small mute">Sans coefficient, notes sur 20, partiel en plus. Tape dans une case, Tab passe à la suivante. « Copier pour Excel » place le tableau dans le presse-papiers, prêt à coller ; il se colle aussi dans une page en ligne, case par case.</p>'
+}
+function refreshTableau(){
+ var c=cl();
+ c.stu.forEach(function(s){var a=avg(s,c),e=$("#avg-"+s.id);if(e){e.textContent=f1(a);e.className="pill avg "+tone(a)}});
+ c.evals.forEach(function(e){var el=$("#cm-"+e.id);if(el)el.textContent=f1(clsAvg(c,e))});
+ var all=c.stu.map(function(s){return avg(s,c)}).filter(function(x){return x!==null}),el=$("#cavg");
+ if(el)el.innerHTML='<b>'+f1(all.length?all.reduce(function(a,b){return a+b},0)/all.length:null)+'</b>';
+}
+function tsv(c,sep){
+ var q=sep===";";function cellv(x){x=String(x);return q&&/[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
+ var rows=[["Élève"].concat(c.evals.map(function(e){return e.type+" "+fr(e.date)}),["Moyenne","Participation (0 à 2)","Retards"])];
+ c.stu.forEach(function(s){rows.push([s.nom].concat(c.evals.map(function(e){var v=s.notes[e.id];return typeof v==="number"?f1(v):v==="abs"?"abs":""}),[f1(avg(s,c)),f1(part(s)),retards(s,c)]))});
+ return rows.map(function(r){return r.map(cellv).join(sep)}).join("\n");
+}
+function vSeance(c){
+ var d=S.date,pres=0,act=0;
+ var rows=c.stu.map(function(s){var v=s.sess[d];if(v!==undefined&&v!=="a")pres++;if(v===1||v===2)act++;
+  function b(val,lab){return'<button class="chip" data-act="st" data-v="'+s.id+':'+val+'" aria-pressed="'+(String(v)===String(val))+'">'+lab+'</button>'}
+  return'<tr><td><span class="who">'+av(s)+esc(s.nom)+'</span></td><td><div class="row" style="gap:6px">'+b("a","Absent")+b("0","Silencieux")+b("1","Actif")+b("2","Très actif")+'</div></td><td><input type="text" data-oid="'+s.id+'" placeholder="Remarque rapide" style="width:100%;min-width:150px"></td></tr>'}).join("");
+ return'<div class="row" style="margin-bottom:10px"><label>Séance du <input type="date" id="sd" value="'+d+'"></label><button class="btn" data-act="allpres">Tous présents</button><span class="sp"></span><span class="pill info">Présents : '+pres+' / '+c.stu.length+'</span><span class="pill ok">Actifs : '+act+'</span></div><div class="card tw"><table><thead><tr><th>Élève</th><th>Participation</th><th>Remarque (Entrée pour noter)</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="small mute">Un clic par élève, pendant ou juste après le cours. La participation moyenne alimente le tableau, la fiche de l\'élève et les appréciations. Une remarque tapée ici est datée et ajoutée à sa fiche.</p>'
+}
+var STL={"-":"-",ok:"Rendu",late:"En retard",miss:"Manquant"},STN={"-":"ok",ok:"late",late:"miss",miss:"-"};
+function vDevoirs(c){
+ var head=c.dev.map(function(d){return'<th>'+esc(d.t)+'<br><span style="text-transform:none;letter-spacing:0">à rendre le '+fr(d.d)+'</span></th>'}).join("");
+ var tot=0,who=0;
+ var rows=c.stu.map(function(s){var n=retards(s,c);tot+=n;if(n)who++;
+  return'<tr><td><span class="who">'+av(s)+esc(s.nom)+'</span></td>'+c.dev.map(function(d){var v=s.dev[d.id]||"-";return'<td><button class="st '+(v==="-"?"":v)+'" data-act="dv" data-v="'+s.id+':'+d.id+'">'+STL[v]+'</button></td>'}).join("")+'<td>'+retHtml(s,c)+'</td></tr>'}).join("");
+ return'<div class="row" style="margin-bottom:10px"><span class="pill '+(tot?"warn":"ok")+'">Retards cumulés : '+tot+'</span><span class="pill info">Élèves concernés : '+who+'</span><span class="sp"></span><button class="btn pri" data-act="relances">Copier la liste des relances</button></div><div class="card tw"><table><thead><tr><th>Élève</th>'+head+'<th>Retards</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="small mute">Un clic fait passer la case de « Rendu » à « En retard », puis « Manquant ». Le total alimente la colonne Retards du tableau.</p>'
+}
+var BANDS=[["Excellent trimestre, travail remarquable.","Résultats très solides, sérieux constant.","Très beau trimestre, d'un niveau remarquable."],["Bon trimestre, travail régulier.","Résultats satisfaisants, travail sérieux.","Un bon trimestre, à consolider."],["Trimestre correct, des progrès sont possibles.","Résultats suffisants, à consolider par plus de régularité.","Ensemble acceptable, le potentiel est supérieur."],["Trimestre fragile : le travail doit gagner en régularité.","Résultats insuffisants pour l'instant, un redressement est possible.","Des difficultés, à traiter sans attendre."],["Résultats très insuffisants : un travail de fond est nécessaire.","Trimestre difficile, un soutien est à envisager.","Situation préoccupante, à reprendre avec méthode."]];
+var EFFH=["Les efforts sont constants.","L'effort fourni est à saluer."],EFFL=["Des efforts visibles, à poursuivre.","L'effort est réel et doit se traduire en résultats."];
+var TONE={aimable:["Bon courage pour la suite.","Continuez ainsi.","À poursuivre."],tres:["Félicitations et encouragements chaleureux.","Un plaisir de suivre ce parcours ; continuez ainsi.","Toute ma confiance pour la suite."]};
+function compose(s,c,tn,vr,eff){
+ var a=avg(s,c),B=a===null?2:a>=15?0:a>=12?1:a>=10?2:a>=8?3:4,v=vr%3,out=[BANDS[B][v]];
+ if(eff)out.push((B<=1?EFFH:EFFL)[v%2]);
+ var p=part(s);if(p!==null){if(p<.7)out.push("Participation orale à encourager.");else if(p>=1.5)out.push("Participation orale de qualité.")}
+ if(retards(s,c)>=2)out.push("Devoirs rendus en retard : à surveiller.");
+ out.push(TONE[tn][v]);return out.join(" ");
+}
+function vAppr(c){
+ var rows=c.stu.map(function(s){var a=avg(s,c);
+  return'<tr><td style="min-width:190px"><span class="who">'+av(s)+esc(s.nom)+'</span><div style="margin-top:4px"><span class="pill avg '+tone(a)+'">'+f1(a)+'</span></div></td><td><div class="txt" id="ap-'+s.id+'">'+esc(compose(s,c,S.tone,s.vr,s.eff))+'</div></td><td><div class="row" style="gap:6px"><button class="chip" data-act="eff" data-v="'+s.id+'" aria-pressed="'+s.eff+'">Effort</button><button class="chip" data-act="varr" data-v="'+s.id+'" title="Autre formulation">Variante</button><button class="btn pri" data-act="capp" data-v="'+s.id+'">Copier</button></div></td></tr>'}).join("");
+ return'<div class="row" style="margin-bottom:10px"><b>Ton</b><button class="chip" data-act="tone" data-v="aimable" aria-pressed="'+(S.tone==="aimable")+'">Aimable</button><button class="chip" data-act="tone" data-v="tres" aria-pressed="'+(S.tone==="tres")+'">Très aimable</button><span class="sp"></span><button class="btn" data-act="capall">Copier toute la classe</button></div><div class="card tw"><table><thead><tr><th>Élève</th><th>Proposition</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="small mute">Chaque proposition part des notes, de la participation et des retards ; l\'effort se coche élève par élève. Rien n\'est figé : tu copies, puis tu ajustes dans ta page en ligne.</p>'
+}
+function conseilData(c){
+ var arr=c.stu.map(function(s){return{s:s,a:avg(s,c),p:part(s),r:retards(s,c),d:drop(s,c)}}).filter(function(x){return x.a!==null});
+ var sig=[],good=[],prog=[];
+ arr.forEach(function(x){var why=[];if(x.a<9)why.push("moyenne basse ("+f1(x.a)+")");if(x.d>=4)why.push("baisse nette sur la dernière note");if(x.r>=3)why.push(x.r+" devoirs en retard ou manquants");if(x.p!==null&&x.p<.6)why.push("participation faible");if(why.length)sig.push({n:x.s.nom,w:why.join(", ")});
+  if(x.a>=15)good.push(x.s.nom);if(x.d<=-4)prog.push(x.s.nom)});
+ var m=arr.map(function(x){return x.a}).sort(function(a,b){return a-b}),mean=m.length?m.reduce(function(a,b){return a+b},0)/m.length:null,med=m.length?(m.length%2?m[(m.length-1)/2]:(m[m.length/2-1]+m[m.length/2])/2):null;
+ var b=[0,0,0,0,0];arr.forEach(function(x){b[Math.min(4,Math.floor(x.a/4))]++});
+ var ret=c.stu.reduce(function(t,s){return t+retards(s,c)},0);
+ return{mean:mean,med:med,b:b,sig:sig,good:good,prog:prog,ret:ret,low:arr.filter(function(x){return x.a<8}).length};
+}
+function vConseil(c){
+ var d=conseilData(c),mx=Math.max.apply(null,d.b.concat([1]));
+ var hist='<div class="hist">'+d.b.map(function(v,i){return'<div style="flex:1;text-align:center"><div class="small">'+v+'</div><i style="display:block;height:'+(v/mx*54+2)+'px;background:var(--navy);border-radius:4px 4px 0 0;opacity:.8"></i><span class="small mute">'+(i*4)+"-"+(i*4+4)+'</span></div>'}).join("")+'</div>';
+ function list(a,empty){return a.length?'<ul class="clean">'+a.map(function(x){return'<li>'+(x.n?'<b>'+esc(x.n)+'</b> : '+esc(x.w):esc(x))+'</li>'}).join("")+'</ul>':'<div class="small mute">'+empty+'</div>'}
+ return'<div class="row" style="margin-bottom:10px"><h2 style="font-size:20px">Synthèse pour le conseil de classe - '+c.nom+'</h2><span class="sp"></span><button class="btn pri" data-act="cons">Copier la synthèse</button></div><div class="kpis"><div class="card kpi"><span class="small mute">Moyenne de la classe</span><b>'+f1(d.mean)+'</b></div><div class="card kpi"><span class="small mute">Médiane</span><b>'+f1(d.med)+'</b></div><div class="card kpi"><span class="small mute">Moyennes sous 8</span><b>'+d.low+'</b></div><div class="card kpi"><span class="small mute">Retards cumulés</span><b>'+d.ret+'</b></div></div><div class="grid2"><div class="card pad"><h3 style="font-size:17px;margin-bottom:6px">Répartition des moyennes</h3>'+hist+'</div><div class="card pad"><h3 style="font-size:17px;margin-bottom:6px">À signaler</h3>'+list(d.sig,"Rien de particulier.")+'</div><div class="card pad"><h3 style="font-size:17px;margin-bottom:6px">Félicitations (15 et plus)</h3>'+list(d.good,"Personne pour le moment.")+'</div><div class="card pad"><h3 style="font-size:17px;margin-bottom:6px">Progrès notables</h3>'+list(d.prog,"Aucun progrès marqué sur la dernière note.")+'</div>'+extraConseil(c)+'</div><p class="small mute">Calculé à partir des notes, de la participation et des retards saisis. Le texte copié se colle tel quel dans ton document de conseil.</p>'
+}
+function extraConseil(c){
+ var arr=c.stu.map(function(s){return{s:s,a:avg(s,c),p:part(s),r:retards(s,c)}}).filter(function(x){return x.a!==null}).sort(function(a,b){return a.a-b.a});
+ var low=arr.slice(0,Math.ceil(arr.length/3));
+ var li=low.map(function(x){return'<li><b>'+esc(x.s.nom)+'</b> : moyenne '+f1(x.a)+', participation '+f1(x.p)+'/2, '+x.r+' retard'+(x.r>1?"s":"")+'</li>'}).join("");
+ var g1=arr.filter(function(x){return x.a>=12}).map(function(x){return esc(x.s.nom)}),g2=arr.filter(function(x){return x.a>=10&&x.a<12}).map(function(x){return esc(x.s.nom)}),g3=arr.filter(function(x){return x.a<10}).map(function(x){return esc(x.s.nom)});
+ function ln(t,a){return'<div style="margin:4px 0"><b>'+t+' ('+a.length+')</b> <span class="small mute">'+(a.join(", ")||"aucun")+'</span></div>'}
+ return'<div class="card pad"><h3 style="font-size:17px;margin-bottom:4px">À préparer en cas de contestation</h3><div class="small mute" style="margin-bottom:6px">Le tiers le plus faible, avec les faits à citer : moyenne, participation, retards.</div><ul class="clean">'+li+'</ul></div><div class="card pad"><h3 style="font-size:17px;margin-bottom:4px">Concours de l\'année suivante</h3><div class="small mute" style="margin-bottom:6px">Repère indicatif pour le concours administratif (finance) ; seuils à régler avec toi.</div>'+ln("Bien placés, 12 et plus",g1)+ln("À consolider, 10 à 12",g2)+ln("À accompagner, sous 10",g3)+'</div>'
+}
+function conseilText(c){
+ var d=conseilData(c),L=["Conseil de classe - "+c.nom,"Moyenne de la classe : "+f1(d.mean)+" ; médiane : "+f1(d.med)+" ; moyennes sous 8 : "+d.low+" ; retards cumulés : "+d.ret+".","","À signaler :"];
+ if(d.sig.length)d.sig.forEach(function(x){L.push("- "+x.n+" : "+x.w)});else L.push("- rien de particulier");
+ L.push("","Félicitations : "+(d.good.length?d.good.join(", "):"aucune"));L.push("Progrès notables : "+(d.prog.length?d.prog.join(", "):"aucun"));return L.join("\n");
+}
+
+/* ---------- Fiche élève ---------- */
+function openStu(id){
+ var c=cl(),s=c.stu.filter(function(x){return x.id===id})[0];if(!s)return;
+ var a=avg(s,c),p=part(s);
+ var gr=c.evals.filter(function(e){return typeof s.notes[e.id]==="number"||clsAvg(c,e)!==null});
+ var W=400,H=130,P=22,mine=[],cls=[];
+ gr.forEach(function(e,i){var x=gr.length>1?P+i*(W-2*P)/(gr.length-1):W/2,n=s.notes[e.id],k=clsAvg(c,e);if(typeof n==="number")mine.push([x,H-P-n/20*(H-2*P)]);if(k!==null)cls.push([x,H-P-k/20*(H-2*P)])});
+ var pl=function(pt,col,d){return pt.length?'<polyline points="'+pt.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2.4"'+(d?' stroke-dasharray="5 4"':"")+'/>'+pt.map(function(q){return'<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.5" fill="'+col+'"/>'}).join(""):""};
+ var chart='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Courbe des notes"><line x1="'+P+'" x2="'+(W-P)+'" y1="'+(H-P-.5*(H-2*P))+'" y2="'+(H-P-.5*(H-2*P))+'" stroke="var(--line)"/>'+pl(cls,"var(--gold)",true)+pl(mine,"var(--navy)",false)+'</svg><div class="small mute"><span style="color:var(--navy)">●</span> l\'élève &nbsp; <span style="color:var(--gold)">●</span> moyenne de la classe &nbsp; (sur 20 ; trait fin : 10)</div>';
+ var notes=gr.map(function(e){var v=s.notes[e.id];return'<div class="row small" style="padding:3px 0"><span class="mute" style="width:44px">'+fr(e.date)+'</span><span style="flex:1">'+e.type+' : '+esc(e.titre)+'</span><b>'+(typeof v==="number"?f1(v)+"/20":v==="abs"?"abs.":"-")+'</b></div>'}).join("");
+ var ses=Object.keys(s.sess).sort().slice(-12).map(function(d){var v=s.sess[d],col=v==="a"?"var(--line)":v===0?"var(--navy-s)":v===1?"#7f9bd6":"var(--navy)";return'<span title="'+fr(d)+' : '+(v==="a"?"absent":["silencieux","actif","très actif"][v])+'" style="display:inline-block;width:18px;height:18px;border-radius:4px;background:'+col+';margin-right:3px"></span>'}).join("");
+ var dvs=c.dev.map(function(d){var v=s.dev[d.id]||"-";return'<div class="row small" style="padding:3px 0"><span style="flex:1">'+esc(d.t)+'</span><span class="st '+(v==="-"?"":v)+'" style="cursor:default">'+STL[v]+'</span></div>'}).join("");
+ var obs=s.obs.map(function(o){return'<div class="obs '+o.t+'"><span class="small mute">'+fr(o.d)+'</span> '+esc(o.txt)+'</div>'}).join("");
+ $("#panel").innerHTML='<div class="row"><button class="btn" data-act="close">Fermer</button><span class="sp"></span></div><div class="row" style="margin:12px 0">'+av(s,true)+'<div><h2 style="font-size:22px">'+esc(s.nom)+'</h2><div class="mute">'+c.nom+' - '+esc(c.theme)+'</div></div></div><div class="row" style="margin-bottom:10px"><span class="pill '+tone(a)+'">Moyenne '+f1(a)+'/20</span><span class="pill info">Participation '+f1(p)+'/2</span>'+'<span class="small mute">Devoirs en retard :</span> '+retHtml(s,c)+'</div><div class="card pad" style="margin-bottom:12px">'+chart+'</div><div class="card pad" style="margin-bottom:12px"><h3 style="font-size:16px;margin-bottom:6px">Notes</h3>'+notes+'</div><div class="card pad" style="margin-bottom:12px"><h3 style="font-size:16px;margin-bottom:6px">Participation, dernières séances</h3>'+ses+'<h3 style="font-size:16px;margin:12px 0 6px">Devoirs</h3>'+dvs+'</div><div class="card pad" style="margin-bottom:12px"><h3 style="font-size:16px;margin-bottom:6px">Observations datées</h3>'+obs+'<div class="row" style="margin-top:8px"><select id="otype" aria-label="Type"><option value="p">Participation</option><option value="n">À suivre</option><option value="i">Famille ou information</option></select><input type="text" id="otxt" placeholder="Une observation" style="flex:1;min-width:140px"><button class="btn" data-act="obs-add" data-v="'+s.id+'">Ajouter</button></div></div><div class="card pad"><h3 style="font-size:16px;margin-bottom:6px">Appréciation</h3><textarea id="app" aria-label="Appréciation">'+esc(s.app||compose(s,c,S.tone,s.vr,s.eff))+'</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="app-new" data-v="'+s.id+'">Autre formulation</button><button class="btn pri" data-act="app-copy">Copier</button></div></div>';
+ $("#panel").dataset.sid=id;S.drawer="stu";$("#drawer").classList.add("open");
+}
+
+/* ---------- Cours ---------- */
+function slotsOf(c){
+ var out=[],d=new Date(TODAY+"T12:00:00"),e=new Date(c.partiel+"T12:00:00");
+ for(;d<e;d.setDate(d.getDate()+1)){var iso=ymd(d);if(inBreak(iso))continue;var x=EXTRA[c.id].indexOf(iso)>-1;if(c.slots.indexOf(d.getDay())>-1||x)out.push({d:iso,x:x})}
+ return out;
+}
+function planOf(c){
+ var needs=[];c.chap.forEach(function(h,i){for(var k=h.fait;k<h.n;k++)needs.push(i)});
+ var ni=0,rows=[],ends={};
+ slotsOf(c).forEach(function(s){
+  if(LOST[c.id][s.d]){rows.push({s:s,lost:true});return}
+  if(ni<needs.length){var ci=needs[ni++];rows.push({s:s,ci:ci});ends[ci]=s.d}else rows.push({s:s,free:true});
+ });
+ return{rows:rows,short:needs.length-ni,ends:ends,need:needs.length,free:rows.filter(function(r){return r.free}).length,usable:rows.filter(function(r){return !r.lost}).length};
+}
+function renderCours(){
+ var c=cl(),subs=[["plan","Plan à un mois"],["illus","Illustrations et dossier Cours"]];
+ var nav='<div class="sub" role="tablist">'+subs.map(function(x){return'<button role="tab" data-act="cstab" data-v="'+x[0]+'" aria-selected="'+(S.cs===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+ $("#cours").innerHTML='<h1 style="font-size:24px;margin-bottom:8px">Cours</h1>'+clsChips()+nav+(S.cs==="plan"?vPlan(c):vIllus(c))+fb("cours/"+S.cs);
+}
+function vPlan(c){
+ var P=planOf(c),marge=P.free-P.short;
+ var kp='<div class="kpis"><div class="card kpi"><span class="small mute">Partiel</span><b>'+fr(c.partiel)+'</b></div><div class="card kpi"><span class="small mute">Séances avant le partiel</span><b>'+P.usable+'</b></div><div class="card kpi"><span class="small mute">Séances à placer</span><b>'+P.need+'</b></div><div class="card kpi"><span class="small mute">Marge</span><b style="color:var(--'+(P.short>0?"bad":marge===0?"warn":"ok")+')">'+(marge>0?"+":"")+marge+'</b></div></div>';
+ var al=P.short>0?'<div class="alert"><b>Il manque '+P.short+' séance'+(P.short>1?"s":"")+' avant le partiel.</b> Allège un chapitre à venir (bouton « - 1 »), ou ajoute une séance de rattrapage.</div>':marge===0?'<div class="alert"><b>Le compte est juste.</b> Une séance qui saute et le dernier chapitre déborde sur le partiel.</div>':'<div class="alert good"><b>Il reste '+marge+' séance'+(marge>1?"s":"")+' de marge</b> avant le partiel.</div>';
+ var lastBreak=false,rows=P.rows.map(function(r,i){var h="";
+  if(!lastBreak&&i>0&&r.s.d>"2027-01-03"&&P.rows[i-1].s.d<"2026-12-19"){lastBreak=true;h='<div class="slot brk"><span>19/12 - 03/01</span><span>Vacances de Noël (exemple, à régler)</span><span></span></div>'}
+  var nm=r.lost?"Séance non faite - le plan a glissé":r.free?"Libre : révision ou rattrapage":esc(c.chap[r.ci].t);
+  return h+'<div class="slot'+(r.lost?" lost":"")+'"><span><b>'+dlab(r.s.d)+'</b>'+(r.s.x?'<br><span class="pill gold">rattrapage</span>':'')+'</span><span class="nm">'+nm+'</span><span class="act"><button class="chip" data-act="lose" data-v="'+r.s.d+'">'+(r.lost?"Rétablir":"Séance non faite")+'</button></span></div>'}).join("");
+ var chaps=c.chap.map(function(h,i){var done=h.fait>=h.n,cur=!done&&(h.fait>0||c.chap.slice(0,i).every(function(x){return x.fait>=x.n})),end=P.ends[i];
+  return'<div class="chap"><span class="dot '+(done?"f":cur?"c":"")+'">'+(done?"✓":i+1)+'</span><div><b>'+esc(h.t)+'</b><div class="small mute">'+h.fait+' / '+h.n+' séances faites'+(done?"":end?' - fin prévue le '+fr(end):' - <span style="color:var(--bad)">non placé avant le partiel</span>')+'</div></div><div class="row" style="gap:4px"><button class="chip" data-act="chp" data-v="'+i+':-1" aria-label="Une séance de moins">- 1</button><button class="chip" data-act="chp" data-v="'+i+':1" aria-label="Une séance de plus">+ 1</button></div></div>'}).join("");
+ return kp+al+'<div class="grid2" style="grid-template-columns:minmax(0,6fr) minmax(0,5fr)"><div class="card pad"><div class="row"><h3 style="font-size:18px">Les séances jusqu\'au partiel</h3><span class="sp"></span><button class="btn" data-act="extra">+ Séance de rattrapage</button></div><div class="small mute" style="margin:4px 0">Créneaux d\'exemple ; ils se règlent une fois pour toutes.</div>'+rows+'</div><div class="card pad"><h3 style="font-size:18px">Chapitres</h3><div class="small mute">+ 1 ou - 1 quand un chapitre demande plus ou moins de temps que prévu.</div>'+chaps+'</div></div><p class="small mute">Essaie « Séance non faite » sur la première ligne : les chapitres suivants glissent, et le compte avant le partiel se met à jour.</p>'
+}
+var LN=function(k){return DB[k].nom};
+var ILL=[["Le Nil et ses crues","A","Chap. 1","vague","#1f3a6e",1],["La pyramide de Khéops","A","Chap. 2","pyramide","#7a5c12",1],["Scribe au travail","A","Chap. 3","plume","#2f6b57",1],["Barque solaire","A","Chap. 5","soleil","#6b3b5c",1],["Courbe de 1929","B","Chap. 1","vague","#3b5a7a",1],["Affiche de reconstruction","B","Chap. 2","doc","#1f3a6e",1],["Carte de l'Europe des Six","B","Chap. 5","carte","#7a5c12",0],["Frise 1945-1975","B","Chap. 3","frise","#2f6b57",0]];
+function vIllus(c){
+ var chips=["Tout","A","B"].map(function(t){return'<button class="chip" data-act="ilf" data-v="'+t+'" aria-pressed="'+(S.ilf===t)+'">'+(t==="Tout"?"Toutes les classes":LN(t))+'</button>'}).join("");
+ var cards=ILL.filter(function(x){return S.ilf==="Tout"||x[1]===S.ilf}).map(function(x){return'<button class="card libc" data-act="toast" data-v="Dans l\'outil réel : l\'image se projette en plein écran et reste rangée avec son chapitre."><div class="thumb" style="background:'+x[4]+'"><svg><use href="#i-'+x[3]+'"/></svg></div><div class="in"><b>'+esc(x[0])+'</b><div class="small mute" style="margin:4px 0 8px">'+LN(x[1])+' - '+x[2]+'</div>'+(x[5]?'<span class="pill gold">Illustration IA</span>':'<span class="pill info">Document</span>')+'</div></button>'}).join("");
+ var tree=Object.keys(DB).map(function(k){var d=DB[k];return'<li><b>'+d.nom+'</b><ul>'+d.chap.map(function(h,i){return'<li>'+String(i+1).padStart(2,"0")+' - '+esc(h.t)+' <span class="small mute">('+(h.n+1)+' fichiers)</span></li>'}).join("")+'</ul></li>'}).join("");
+ return'<div class="grid2" style="grid-template-columns:minmax(0,7fr) minmax(0,4fr)"><div><div class="row" style="margin-bottom:10px">'+chips+'<span class="sp"></span><button class="btn" data-act="toast" data-v="Dans l\'outil réel : tu déposes l\'image, choisis le chapitre, et elle est rangée dans le dossier Cours.">+ Ajouter</button></div><div class="lib">'+cards+'</div><p class="small mute">Images d\'exemple : les pictogrammes remplacent les vraies illustrations.</p></div><div class="card pad"><h3 style="font-size:18px">Ton dossier « Cours », rangé par chapitre</h3><div class="small mute" style="margin-bottom:6px">Ce que l\'outil ferait de ce que tu fais déjà dans ton PC : même logique, même nom de dossier.</div><ul class="tree"><li><b>Cours</b><ul>'+tree+'</ul></li></ul></div></div>'
+}
+
+/* ---------- Atelier ---------- */
+var THEMES=["Ressources","Économie","Histoire","Mer et détroits","Diplomatie"];
+var VEI=[
+ {id:1,s:"X",w:"Compte d'exemple 1",a:15,l:"hier 21:10",th:"Ressources",t:"Réunion annoncée sur le partage d'un fleuve commun",r:"Les deux rives s'accordent sur une date de réunion ; l'ordre du jour n'est pas précisé.",g:""},
+ {id:2,s:"Quotidien",w:"Édition du jour",a:1,l:"ce matin 06:30",th:"Ressources",t:"Les négociations sur le fleuve reprennent lundi",r:"Le quotidien confirme la reprise et cite deux délégations ; pas de chiffre avancé.",g:""},
+ {id:3,s:"X",w:"Compte d'exemple 2",a:0.5,l:"ce matin 07:05",th:"Économie",t:"Production de céréales revue à la baisse : -8 %",r:"Un fil chiffre la baisse à 8 % en citant une note interne.",g:"cer"},
+ {id:4,s:"Quotidien",w:"Édition du jour",a:1.2,l:"ce matin 06:50",th:"Économie",t:"Récolte : une baisse de 3 % seulement, selon le ministère",r:"Le quotidien donne 3 %, d'après les chiffres officiels.",g:"cer"},
+ {id:5,s:"X",w:"Compte d'exemple 3",a:40,l:"avant-hier 17:00",th:"Histoire",t:"Fil : l'origine d'un tracé de frontière",r:"Rappel historique en douze messages, avec deux cartes anciennes.",g:""},
+ {id:6,s:"Quotidien",w:"Édition d'hier",a:18,l:"hier 18:00",th:"Diplomatie",t:"Sommet régional : ordre du jour et absents",r:"Trois délégations manquent ; le texte final reste à négocier.",g:""},
+ {id:7,s:"X",w:"Compte d'exemple 1",a:20,l:"hier 15:20",th:"Mer et détroits",t:"Trafic maritime inhabituel dans un détroit",r:"Des images signalent une hausse du nombre de navires ; aucune confirmation officielle.",g:"det"},
+ {id:8,s:"Quotidien",w:"Édition du jour",a:1.5,l:"ce matin 06:15",th:"Mer et détroits",t:"Un détroit rouvert à la navigation commerciale",r:"Le quotidien parle d'une réouverture progressive, sans date de retour à la normale.",g:"det"},
+ {id:9,s:"X",w:"Compte d'exemple 3",a:0.3,l:"ce matin 07:30",th:"Diplomatie",t:"Visite diplomatique annoncée la semaine prochaine",r:"Annonce brève, sans programme détaillé.",g:""},
+ {id:10,s:"Quotidien",w:"Édition d'avant-hier",a:44,l:"avant-hier 20:00",th:"Histoire",t:"Tribune : que reste-t-il des alliances d'après-guerre ?",r:"Un point de vue, avec trois exemples ; utile comme contrepoint.",g:""}
+];
+var KEPT={},DAYS=[0,0,1,5,5,6,2],PAGES=[{t:"",tgt:1000,txt:""},{t:"",tgt:1000,txt:""}];
+var ROLES=["Veille","Choix des sujets","Rédaction","Relecture","Envoi","Libre","Début de rédaction"],DN=["Lun.","Mar.","Mer.","Jeu.","Ven.","Sam.","Dim."];
+function renderAtelier(){
+ var subs=[["veille","Veille du jour"],["semaine","Semaine des 2 pages"]];
+ var nav='<div class="sub" role="tablist">'+subs.map(function(x){return'<button role="tab" data-act="at" data-v="'+x[0]+'" aria-selected="'+(S.at===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+ $("#atelier").innerHTML='<h1 style="font-size:24px;margin-bottom:8px">Atelier - actualité et articles</h1>'+nav+(S.at==="veille"?vVeille():vSemaine())+fb("atelier/"+S.at);
+ if(S.at==="semaine")refreshWords();
+}
+function vVeille(){
+ var list=VEI.filter(function(x){return(S.src==="Toutes"||x.s===S.src)&&(S.th==="Toutes"||x.th===S.th)&&(x.t+x.r).toLowerCase().indexOf(S.sq.toLowerCase())>-1});
+ var chipsS=["Toutes","X","Quotidien"].map(function(t){return'<button class="chip" data-act="vsrc" data-v="'+t+'" aria-pressed="'+(S.src===t)+'">'+(t==="Toutes"?"Toutes les sources":t==="X"?"X (fils suivis)":"Quotidien")+'</button>'}).join("");
+ var chipsT=["Toutes"].concat(THEMES).map(function(t){return'<button class="chip" data-act="vth" data-v="'+t+'" aria-pressed="'+(S.th===t)+'">'+(t==="Toutes"?"Tous les sujets":t)+'</button>'}).join("");
+ var items=list.map(function(x){return'<div class="card item"><div class="row"><span class="pill '+(x.s==="X"?"gold":"info")+'">'+x.s+'</span><span class="small mute">'+esc(x.w)+' - '+x.l+'</span><span class="sp"></span><span class="pill ok">exemple</span></div><b>'+esc(x.t)+'</b><div class="small" style="margin:4px 0 8px">'+esc(x.r)+' <span class="mute">(résumé automatique, à vérifier)</span></div><div class="row"><span class="chip">'+x.th+'</span><button class="chip" data-act="keep" data-v="'+x.id+'" aria-pressed="'+(KEPT[x.id]!==undefined)+'">'+(KEPT[x.id]!==undefined?"Gardé pour la semaine":"Garder pour la semaine")+'</button></div></div>'}).join("")||'<p class="mute">Aucun élément avec ces filtres.</p>';
+ var qs=[["new","Quoi de neuf depuis hier ?"],["top","Quels sujets reviennent le plus ?"],["con","Où les sources se contredisent-elles ?"]].map(function(q){return'<button class="chip" data-act="ask" data-v="'+q[0]+'" aria-pressed="'+(S.ask===q[0])+'">'+q[1]+'</button>'}).join("");
+ return'<div class="row" style="margin-bottom:6px"><input type="search" id="sq" placeholder="Chercher dans la veille" value="'+esc(S.sq)+'" aria-label="Chercher">'+chipsS+'</div><div class="row" style="margin-bottom:10px">'+chipsT+'</div><div class="grid2" style="grid-template-columns:minmax(0,6fr) minmax(0,5fr)"><div>'+items+'</div><div><div class="card pad" style="position:sticky;top:70px"><h3 style="font-size:18px">Interroger ma veille</h3><div class="small mute" style="margin:4px 0 8px">Tu poses la question, l\'outil répond à partir de tes sources et les cite. Aucun réglage : un clic sur une question, ou quelques mots à toi.</div><div class="row">'+qs+'</div><div class="row" style="margin-top:8px"><input type="search" id="aq" placeholder="Ou écris ta question, par exemple : fleuve" value="'+esc(S.askQ)+'" style="flex:1;min-width:140px" aria-label="Ta question"><button class="btn pri" data-act="askfree">Demander</button></div>'+(S.ask?askAnswer(S.ask):'')+'<div class="small mute" style="margin-top:10px">Gardés pour la semaine : <b>'+Object.keys(KEPT).length+'</b></div></div></div></div><p class="small mute">Fils et articles inventés pour la maquette. Dans l\'outil réel, la veille lit les comptes et les titres que tu désignes ; elle seule utilise Internet, le cahier de classe reste sur ton PC.</p>'
+}
+function askAnswer(k){
+ var h='<div class="ans">';
+ if(k==="free"){var ws=S.askQ.toLowerCase().split(/[^a-zàâçéèêëîïôûùüœ0-9]+/).filter(function(w){return w.length>2});
+  var hit=VEI.filter(function(x){var tx=(x.t+" "+x.r+" "+x.th).toLowerCase();return ws.some(function(w){return tx.indexOf(w)>-1})});
+  h+=hit.length?'<b>'+hit.length+' élément'+(hit.length>1?"s":"")+' pour « '+esc(S.askQ)+' »</b><ul class="clean">'+hit.map(function(x){return'<li>'+esc(x.t)+' <span class="small mute">['+x.s+', '+x.l+']</span></li>'}).join("")+'</ul>':'Rien de tel dans ta veille du moment pour « '+esc(S.askQ)+' ».';
+  return h+'<div class="small mute" style="margin-top:6px">Réponse d\'exemple, bâtie sur les éléments fictifs ci-contre.</div></div>'}
+ if(k==="new"){var n=VEI.filter(function(x){return x.a<=24});h+='<b>'+n.length+' éléments depuis hier</b> ('+n.filter(function(x){return x.s==="X"}).length+' sur X, '+n.filter(function(x){return x.s==="Quotidien"}).length+' dans le quotidien) :<ul class="clean">'+n.map(function(x){return'<li>'+esc(x.t)+' <span class="small mute">['+x.s+', '+x.l+']</span></li>'}).join("")+'</ul>'}
+ else if(k==="top"){var c={};VEI.forEach(function(x){c[x.th]=(c[x.th]||0)+1});var o=Object.keys(c).sort(function(a,b){return c[b]-c[a]});h+='<b>Sujets les plus présents</b><ul class="clean">'+o.map(function(t){return'<li>'+t+' : '+c[t]+' élément'+(c[t]>1?"s":"")+'</li>'}).join("")+'</ul>'}
+ else{var gs={};VEI.forEach(function(x){if(x.g){gs[x.g]=gs[x.g]||[];gs[x.g].push(x)}});h+='<b>Écarts à vérifier</b><ul class="clean">'+Object.keys(gs).map(function(g){var a=gs[g];return'<li>Sur « '+esc(a[0].th)+' », <b>'+esc(a[0].s)+'</b> et <b>'+esc(a[1].s)+'</b> ne disent pas la même chose : « '+esc(a[0].t)+' » contre « '+esc(a[1].t)+' ».</li>'}).join("")+'</ul>'}
+ return h+'<div class="small mute" style="margin-top:6px">Réponse d\'exemple, construite sur les éléments fictifs ci-contre. L\'outil réel cite chaque source et te laisse trancher.</div></div>';
+}
+function wc(t){var m=String(t).match(/\S+/g);return m?m.length:0}
+function vSemaine(){
+ var days=DN.map(function(n,i){return'<div class="day"><b>'+n+'</b><button class="chip" data-act="day" data-v="'+i+'" aria-pressed="'+(DAYS[i]===2||DAYS[i]===6)+'">'+ROLES[DAYS[i]]+'</button></div>'}).join("");
+ var red=DAYS.filter(function(x){return x===2||x===6}).length,st=nextSat(TODAY),dl=addDays(st,8);
+ var pages=[0,1].map(function(i){var p=PAGES[i];var its=VEI.filter(function(x){return KEPT[x.id]===String(i+1)}).map(function(x){return'<li>'+esc(x.t)+' <span class="small mute">['+x.s+']</span></li>'}).join("");
+  return'<div class="card pad"><h3 style="font-size:18px">Page '+(i+1)+'</h3><input type="text" data-pg="'+i+'" data-f="t" placeholder="Sujet de la page '+(i+1)+'" value="'+esc(p.t)+'" style="width:100%;margin:8px 0"><div class="row small"><label>Objectif <input type="number" data-pg="'+i+'" data-f="tgt" value="'+p.tgt+'" min="100" step="50" style="width:84px"> mots</label><span class="mute">(à régler)</span><span class="sp"></span><b id="wc'+i+'"></b></div><div class="bar" style="margin:6px 0"><i id="wb'+i+'" style="width:0"></i></div><textarea data-pg="'+i+'" data-f="txt" placeholder="Brouillon : l\'outil ne fait que compter les mots, il n\'écrit pas à ta place." style="min-height:110px">'+esc(p.txt)+'</textarea><div class="small" style="margin-top:8px"><b>Dossier de la page</b></div>'+(its?'<ul class="clean">'+its+'</ul>':'<div class="small mute">Rien pour l\'instant : choisis la page dans « Dossier de la semaine ».</div>')+'</div>'}).join("");
+ var kept=VEI.filter(function(x){return KEPT[x.id]!==undefined}).map(function(x){var v=KEPT[x.id];return'<div class="row item card"><div style="flex:1;min-width:180px"><b>'+esc(x.t)+'</b><div class="small mute">'+x.s+' - '+x.l+'</div></div><select data-pgsel="'+x.id+'" aria-label="Page"><option value=""'+(v===""?" selected":"")+'>Plus tard</option><option value="1"'+(v==="1"?" selected":"")+'>Page 1</option><option value="2"'+(v==="2"?" selected":"")+'>Page 2</option></select><button class="chip" data-act="keep" data-v="'+x.id+'">Retirer</button></div>'}).join("")||'<p class="mute">Rien de gardé. Dans la veille, « Garder pour la semaine » place un élément ici.</p>';
+ return'<div class="card pad" style="margin-bottom:12px"><div class="row"><h3 style="font-size:18px">Ma semaine</h3><span class="sp"></span><span class="pill info">'+red+' jour'+(red>1?"s":"")+' de rédaction</span><span class="pill gold">Départ : samedi '+fr(st)+'</span><span class="pill gold">Bouclage : dimanche '+fr(dl)+'</span></div><div class="small mute" style="margin:4px 0 8px">Tu commences le samedi pour être sûr de finir avant le dimanche suivant : '+diffDays(st,dl)+' jours devant toi, dont deux jours entiers de rédaction. Un clic sur un jour change son rôle.</div><div class="days">'+days+'</div></div><div class="grid2">'+pages+'</div><h3 style="font-size:18px;margin:14px 0 8px">Dossier de la semaine</h3>'+kept+'<p class="small mute">Le compteur de mots est la seule aide à la rédaction : tu as dit ne pas en vouloir.</p>'
+}
+function refreshWords(){[0,1].forEach(function(i){var p=PAGES[i],n=wc(p.txt),e=$("#wc"+i),b=$("#wb"+i);if(e)e.textContent=n+" / "+p.tgt+" mots";if(b)b.style.width=Math.min(100,Math.round(n/Math.max(1,p.tgt)*100))+"%"})}
+
+/* ---------- Sauvegarde ---------- */
+var LASTBK="";try{LASTBK=localStorage.getItem("cav3-lastbk")||""}catch(e){}
+function snapshot(){
+ var o={v:2,date:new Date().toISOString(),cls:{}};
+ Object.keys(DB).forEach(function(k){var c=DB[k];o.cls[k]={stu:c.stu.map(function(s){return{id:s.id,notes:s.notes,sess:s.sess,dev:s.dev,obs:s.obs,app:s.app,eff:s.eff,vr:s.vr}}),chap:c.chap.map(function(h){return[h.n,h.fait]}),lost:LOST[k],extra:EXTRA[k]}});
+ o.kept=KEPT;o.days=DAYS;o.pages=PAGES;return o;
+}
+function restore(o){
+ if(!o||o.v!==2||!o.cls)throw new Error("format");
+ Object.keys(DB).forEach(function(k){var src=o.cls[k];if(!src)return;var c=DB[k];
+  src.stu.forEach(function(x){var s=c.stu.filter(function(t){return t.id===x.id})[0];if(s){s.notes=x.notes;s.sess=x.sess;s.dev=x.dev;s.obs=x.obs;s.app=x.app;s.eff=x.eff;s.vr=x.vr}});
+  src.chap.forEach(function(h,i){if(c.chap[i]){c.chap[i].n=h[0];c.chap[i].fait=h[1]}});LOST[k]=src.lost||{};EXTRA[k]=src.extra||[]});
+ KEPT=o.kept||{};DAYS=o.days||DAYS;PAGES=o.pages||PAGES;
+}
+function openBackup(){
+ $("#mbox").innerHTML='<div class="row"><h2 style="font-size:22px">Sauvegarde sur clé USB</h2><span class="sp"></span><button class="btn" data-act="mclose">Fermer</button></div><p>Tes données restent sur ce PC. Pour t\'en prémunir contre une panne, une copie tient en un fichier :</p><ol class="clean"><li>Branche ta clé USB.</li><li>Clique sur « Enregistrer une copie » et choisis la clé.</li><li>Pour retrouver tes données sur une autre machine, clique sur « Restaurer une copie ».</li></ol><div class="row" style="margin:12px 0"><button class="btn pri" data-act="bk-save">Enregistrer une copie</button><label class="btn" style="cursor:pointer">Restaurer une copie<input type="file" id="bkfile" accept=".json,application/json" style="display:none"></label></div><div class="small mute" id="bkst">'+(LASTBK?"Dernière copie : "+esc(LASTBK):"Dernière copie : aucune pour l'instant (maquette).")+'</div><div class="small mute" style="margin-top:10px">Dans l\'outil réel, un rappel apparaîtrait au bout de quelques jours sans copie. Le cahier de classe n\'utilise pas Internet ; seule la veille en a besoin.</div><div style="margin-top:12px">'+fb("sauvegarde")+'</div>';
+ $("#modal").classList.add("open");
+}
+
+/* ---------- Navigation ---------- */
+function setTab(t){S.tab=t;["aujourdhui","cahier","cours","atelier"].forEach(function(k){var se=$("#"+k);se.hidden=k!==t;if(k!==t)se.innerHTML="";$("#t-"+k).setAttribute("aria-selected",String(k===t))});
+ try{history.replaceState(null,"","#"+t)}catch(e){}
+ if(t==="aujourdhui")renderAujourdhui();else if(t==="cahier")renderCahier();else if(t==="cours")renderCours();else renderAtelier();
+}
+function rerender(){setTab(S.tab)}
+function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");S.drawer=""}
+
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-act]");if(!b)return;
+ var a=b.dataset.act,v=b.dataset.v,c=cl(),p,s;
+ function stu(id){return c.stu.filter(function(x){return x.id===id})[0]}
+ if(a==="tab"){setTab(v)}
+ else if(a==="go"){p=v.split(":");if(p[2])S.cls=p[2];if(p[0]==="cahier")S.sub=p[1];if(p[0]==="cours")S.cs=p[1];if(p[0]==="atelier")S.at=p[1];closeAll();setTab(p[0]);window.scrollTo(0,0)}
+ else if(a==="cls"){S.cls=v;rerender()}
+ else if(a==="sub"){S.sub=v;rerender()}
+ else if(a==="sort"){S.sort=v;rerender()}
+ else if(a==="stu")openStu(v);
+ else if(a==="close")closeAll();
+ else if(a==="mclose")closeAll();
+ else if(a==="copytab")copy(tsv(c,"\t"),"Tableau copié : colle-le dans Excel.");
+ else if(a==="csv"){if(!dl("Notes - "+c.nom+".csv",tsv(c,";"),"text/csv;charset=utf-8"))toast("Enregistrement impossible ici : utilise « Copier pour Excel ».");else toast("Fichier .csv préparé.")}
+ else if(a==="st"){p=v.split(":");s=stu(p[0]);s.sess[S.date]=p[1]==="a"?"a":+p[1];rerender()}
+ else if(a==="allpres"){c.stu.forEach(function(x){if(x.sess[S.date]===undefined||x.sess[S.date]==="a")x.sess[S.date]=0});rerender()}
+ else if(a==="dv"){p=v.split(":");s=stu(p[0]);s.dev[p[1]]=STN[s.dev[p[1]]||"-"];rerender()}
+ else if(a==="relances"){var L=[];c.stu.forEach(function(x){var l=c.dev.filter(function(d){return x.dev[d.id]==="late"||x.dev[d.id]==="miss"}).map(function(d){return d.t+(x.dev[d.id]==="miss"?" (manquant)":" (en retard)")});if(l.length)L.push(x.nom+" : "+l.join(" ; "))});copy(L.length?"Relances - "+c.nom+"\n"+L.join("\n"):"Aucun retard à relancer.","Liste des relances copiée.")}
+ else if(a==="tone"){S.tone=v;rerender()}
+ else if(a==="eff"){s=stu(v);s.eff=!s.eff;rerender()}
+ else if(a==="varr"){s=stu(v);s.vr=(s.vr+1)%3;rerender()}
+ else if(a==="capp"){s=stu(v);copy(compose(s,c,S.tone,s.vr,s.eff),"Appréciation copiée.")}
+ else if(a==="capall"){copy(c.stu.map(function(x){return x.nom+" : "+compose(x,c,S.tone,x.vr,x.eff)}).join("\n"),"Appréciations de la classe copiées.")}
+ else if(a==="cons")copy(conseilText(c),"Synthèse copiée.");
+ else if(a==="obs-add"){s=stu(v);var tx=$("#otxt").value.trim();if(!tx){toast("Écris d'abord l'observation.");return}s.obs.unshift({t:$("#otype").value,txt:tx,d:TODAY});openStu(v)}
+ else if(a==="app-new"){s=stu(v);s.vr=(s.vr+1)%3;s.app="";openStu(v)}
+ else if(a==="app-copy")copy($("#app").value,"Appréciation copiée.");
+ else if(a==="cstab"){S.cs=v;rerender()}
+ else if(a==="lose"){LOST[c.id][v]=!LOST[c.id][v];if(!LOST[c.id][v])delete LOST[c.id][v];rerender()}
+ else if(a==="chp"){p=v.split(":");var h=c.chap[+p[0]];h.n=Math.max(h.fait,Math.min(8,h.n+(+p[1])));rerender()}
+ else if(a==="extra"){var d=new Date(TODAY+"T12:00:00");for(var g=0;g<90;g++){d.setDate(d.getDate()+1);var iso=ymd(d);if(iso>=c.partiel)break;if(d.getDay()===3&&!inBreak(iso)&&EXTRA[c.id].indexOf(iso)<0){EXTRA[c.id].push(iso);break}}rerender()}
+ else if(a==="ilf"){S.ilf=v;rerender()}
+ else if(a==="toast")toast(v);
+ else if(a==="at"){S.at=v;rerender()}
+ else if(a==="vsrc"){S.src=v;rerender()}
+ else if(a==="vth"){S.th=v;rerender()}
+ else if(a==="keep"){var id=+v;if(KEPT[id]!==undefined)delete KEPT[id];else KEPT[id]="";rerender()}
+ else if(a==="ask"){S.ask=S.ask===v?"":v;rerender()}
+ else if(a==="day"){var i=+v;DAYS[i]=(DAYS[i]+1)%ROLES.length;rerender()}
+ else if(a==="fb-r"){var bar=b.closest(".fb"),sc=bar.dataset.scr;S.fbR[sc]=S.fbR[sc]===v?"":v;$$("[data-act=fb-r]",bar).forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.v===S.fbR[sc]))})}
+ else if(a==="fb-add"){var bar2=b.closest(".fb"),sc2=bar2.dataset.scr,ta=$("[data-fbt]",bar2),tx2=ta.value.trim(),r=S.fbR[sc2]||"";if(!tx2&&!r){toast("Choisis une réaction ou écris une phrase.");return}addRem(sc2,r||"Remarque",tx2||"(sans commentaire)");S.fbT[sc2]="";S.fbR[sc2]="";ta.value="";$$("[data-act=fb-r]",bar2).forEach(function(x){x.setAttribute("aria-pressed","false")});toast("Remarque notée. Merci.")}
+ else if(a==="stug"){p=v.split(":");S.cls=p[0];openStu(p[1])}
+ else if(a==="low"){S.low=!S.low;rerender()}
+ else if(a==="askfree"){S.askQ=($("#aq").value||"").trim();S.ask=S.askQ?"free":"";rerender()}
+ else if(a==="rem-open")renderRem();
+ else if(a==="rem-del"){REM.items=REM.items.filter(function(x){return String(x.id)!==v});saveRem();updateRemUI();rerender()}
+ else if(a==="rem-copy")copy(remText(),"Remarques copiées : tu peux les coller dans un message.");
+ else if(a==="rem-dl"){if(dl("Remarques - Cahier et Atelier V3.md",remText(),"text/markdown;charset=utf-8"))toast("Fichier préparé.");else toast("Enregistrement impossible ici : utilise « Copier le tout ».")}
+ else if(a==="rem-clear"){if(b.dataset.armed){REM={items:[],prio:"",prioTxt:"",nope:""};saveRem();updateRemUI();rerender();renderRem()}else{b.dataset.armed="1";b.textContent="Confirmer l'effacement"}}
+ else if(a==="bk-open")openBackup();
+ else if(a==="bk-save"){var okd=dl("Sauvegarde Cahier et Atelier - "+TODAY+".json",JSON.stringify(snapshot()),"application/json");LASTBK=new Date().toLocaleString("fr-FR");try{localStorage.setItem("cav3-lastbk",LASTBK)}catch(e){}$("#bkst").textContent=okd?"Copie préparée à "+LASTBK+".":"Enregistrement impossible ici."}
+});
+document.addEventListener("keydown",function(ev){
+ if(ev.key==="Escape")closeAll();
+ if(ev.key==="Enter"&&ev.target.id==="aq"){S.askQ=ev.target.value.trim();S.ask=S.askQ?"free":"";rerender();var q2=$("#aq");if(q2)q2.focus();return}
+ if(ev.key==="Enter"&&ev.target.dataset&&ev.target.dataset.oid){var s=cl().stu.filter(function(x){return x.id===ev.target.dataset.oid})[0],tx=ev.target.value.trim();if(s&&tx){s.obs.unshift({t:"p",txt:tx,d:S.date});ev.target.value="";toast("Remarque ajoutée à la fiche de "+s.nom+".")}}
+});
+document.addEventListener("input",function(ev){
+ var t=ev.target,d=t.dataset||{};
+ if(t.id==="q"){S.q=t.value;var pos=t.selectionStart;renderCahier();var n=$("#q");n.focus();n.setSelectionRange(pos,pos)}
+ else if(t.id==="sq"){S.sq=t.value;var p2=t.selectionStart;renderAtelier();var m=$("#sq");m.focus();m.setSelectionRange(p2,p2)}
+ else if(d.sid&&d.eid){var c=cl(),s=c.stu.filter(function(x){return x.id===d.sid})[0],n2=parseFloat(t.value);s.notes[d.eid]=isNaN(n2)?null:Math.max(0,Math.min(20,n2));refreshTableau()}
+ else if(t.hasAttribute&&t.hasAttribute("data-fbt")){S.fbT[t.closest(".fb").dataset.scr]=t.value}
+ else if(d.pg!==undefined){var i=+d.pg,f=d.f;PAGES[i][f]=f==="tgt"?(parseInt(t.value,10)||0):t.value;refreshWords()}
+ else if(t.id==="prioTxt"){REM.prioTxt=t.value;saveRem()}
+ else if(t.id==="nope"){REM.nope=t.value;saveRem()}
+});
+document.addEventListener("change",function(ev){
+ var t=ev.target,d=t.dataset||{};
+ if(t.id==="sd"){if(t.value){S.date=t.value;rerender()}}
+ else if(d.pgsel){KEPT[+d.pgsel]=t.value;rerender()}
+ else if(t.name==="prio"){REM.prio=t.value;saveRem();updateRemUI()}
+ else if(t.id==="bkfile"&&t.files&&t.files[0]){var fr2=new FileReader();fr2.onload=function(){try{restore(JSON.parse(fr2.result));$("#bkst").textContent="Copie restaurée.";toast("Copie restaurée.");rerender()}catch(e){$("#bkst").textContent="Ce fichier n'est pas une copie de cette maquette."}};fr2.readAsText(t.files[0])}
+});
+var h0=(location.hash||"").replace("#","");
+setTab(["cahier","cours","atelier","aujourdhui"].indexOf(h0)>-1?h0:"aujourdhui");
+updateRemUI();
+})();
+</script>
+</body>
+</html>
